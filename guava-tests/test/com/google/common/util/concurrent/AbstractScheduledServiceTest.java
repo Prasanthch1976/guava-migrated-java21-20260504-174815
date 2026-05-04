@@ -505,7 +505,7 @@ public class AbstractScheduledServiceTest extends TestCase {
               firstBarrier.await();
               secondBarrier.await();
             }
-          } catch (Exception e) {
+          } catch (Exception e) { // TODO: Consider catching specific exception types
             throw new RuntimeException(e);
           }
         };

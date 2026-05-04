@@ -540,7 +540,7 @@ public class TypeTokenResolutionTest extends TestCase {
   private static Type genericReturnType(Class<?> cls, String methodName) {
     try {
       return cls.getMethod(methodName).getGenericReturnType();
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       throw new RuntimeException(e);
     }
   }

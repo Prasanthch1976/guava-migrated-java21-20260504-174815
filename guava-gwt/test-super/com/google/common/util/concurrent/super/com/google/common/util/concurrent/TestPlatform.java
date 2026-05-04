@@ -32,7 +32,7 @@ final class TestPlatform {
     try {
       future.get();
       fail();
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       assertThat(e).isInstanceOf(IllegalStateException.class);
       assertThat(e).hasMessageThat().isEqualTo("Cannot get() on a pending future.");
     }
@@ -42,7 +42,7 @@ final class TestPlatform {
     try {
       future.get(0, SECONDS);
       fail();
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       assertThat(e).isInstanceOf(IllegalStateException.class);
       assertThat(e).hasMessageThat().isEqualTo("Cannot get() on a pending future.");
     }

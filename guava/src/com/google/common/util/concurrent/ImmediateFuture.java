@@ -45,7 +45,7 @@ class ImmediateFuture<V extends @Nullable Object> implements ListenableFuture<V>
     checkNotNull(executor, "Executor was null.");
     try {
       executor.execute(listener);
-    } catch (Exception e) { // sneaky checked exception
+    } catch (Exception e) { // TODO: Consider catching specific exception types // sneaky checked exception
       // ListenableFuture's contract is that it will not throw unchecked exceptions, so log the bad
       // runnable and/or executor and swallow it.
       log.get()

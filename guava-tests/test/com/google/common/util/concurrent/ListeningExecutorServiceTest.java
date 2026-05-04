@@ -90,7 +90,7 @@ public final class ListeningExecutorServiceTest extends TestCase {
       recordedTimeUnit = unit;
       try {
         return tasks.iterator().next().call();
-      } catch (Exception e) {
+      } catch (Exception e) { // TODO: Consider catching specific exception types
         throw new ExecutionException(e);
       }
     }
@@ -104,7 +104,7 @@ public final class ListeningExecutorServiceTest extends TestCase {
       recordedTimeUnit = unit;
       try {
         return singletonList(immediateFuture(tasks.iterator().next().call()));
-      } catch (Exception e) {
+      } catch (Exception e) { // TODO: Consider catching specific exception types
         return singletonList(immediateFailedFuture(e));
       }
     }

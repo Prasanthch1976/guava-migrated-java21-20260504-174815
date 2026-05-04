@@ -120,7 +120,7 @@ abstract class Striped64 extends Number {
         UNSAFE = getUnsafe();
         Class<?> ak = Cell.class;
         VALUE_OFFSET = UNSAFE.objectFieldOffset(ak.getDeclaredField("value"));
-      } catch (Exception e) {
+      } catch (Exception e) { // TODO: Consider catching specific exception types
         throw new Error(e);
       }
     }
@@ -280,7 +280,7 @@ abstract class Striped64 extends Number {
       Class<?> sk = Striped64.class;
       BASE_OFFSET = UNSAFE.objectFieldOffset(sk.getDeclaredField("base"));
       BUSY_OFFSET = UNSAFE.objectFieldOffset(sk.getDeclaredField("busy"));
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       throw new Error(e);
     }
   }

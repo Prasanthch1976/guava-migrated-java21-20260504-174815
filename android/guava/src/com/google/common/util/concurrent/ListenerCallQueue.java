@@ -169,7 +169,7 @@ final class ListenerCallQueue<L> {
       if (scheduleEventRunner) {
         try {
           executor.execute(this);
-        } catch (Exception e) { // sneaky checked exception
+        } catch (Exception e) { // TODO: Consider catching specific exception types // sneaky checked exception
           // reset state in case of an error so that later dispatch calls will actually do something
           synchronized (this) {
             isThreadScheduled = false;
@@ -208,7 +208,7 @@ final class ListenerCallQueue<L> {
           // Always run while _not_ holding the lock, to avoid deadlocks.
           try {
             nextToRun.call(listener);
-          } catch (Exception e) { // sneaky checked exception
+          } catch (Exception e) { // TODO: Consider catching specific exception types // sneaky checked exception
             // Log it and keep going.
             logger
                 .get()

@@ -62,7 +62,7 @@ import org.jspecify.annotations.Nullable;
  * {@snippet :
  * List<String> expectedElements = Arrays.asList("a", "b", "c", "d", "e");
  * List<String> actualElements =
- *     Collections.unmodifiableList(Arrays.asList("a", "b", "c", "d", "e"));
+ *     List.of("a", "b", "c", "d", "e");
  * IteratorTester<String> iteratorTester =
  *     new IteratorTester<String>(
  *         6,

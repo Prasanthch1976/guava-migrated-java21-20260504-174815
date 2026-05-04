@@ -961,7 +961,7 @@ public abstract class AbstractFuture<V extends @Nullable Object> extends Abstrac
       builder.append("FAILURE, cause=[").append(e.getCause()).append("]");
     } catch (CancellationException e) {
       builder.append("CANCELLED"); // shouldn't be reachable
-    } catch (Exception e) { // sneaky checked exception
+    } catch (Exception e) { // TODO: Consider catching specific exception types // sneaky checked exception
       builder.append("UNKNOWN, cause=[").append(e.getClass()).append(" thrown from get()]");
     }
   }
@@ -1019,7 +1019,7 @@ public abstract class AbstractFuture<V extends @Nullable Object> extends Abstrac
   private static void executeListener(Runnable runnable, Executor executor) {
     try {
       executor.execute(runnable);
-    } catch (Exception e) { // sneaky checked exception
+    } catch (Exception e) { // TODO: Consider catching specific exception types // sneaky checked exception
       // Log it and keep going -- bad runnable and/or executor. Don't punish the other runnables if
       // we're given a bad one. We only catch Exception because we want Errors to propagate up.
       log.get()

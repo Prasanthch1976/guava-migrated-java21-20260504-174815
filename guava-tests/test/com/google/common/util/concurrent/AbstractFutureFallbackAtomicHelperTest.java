@@ -136,7 +136,7 @@ public class AbstractFutureFallbackAtomicHelperTest extends TestCase {
     Thread.currentThread().setContextClassLoader(classLoader);
     try {
       Class<?> test = classLoader.loadClass(AbstractFutureTest.class.getName());
-      test.getMethod(getName()).invoke(test.getDeclaredConstructor().newInstance());
+      test.getMethod(getName()).invoke(test.getDeclaredConstructor().getDeclaredConstructor().newInstance() // Migration: Deprecated Class.newInstance() - Source: Java 8 → Target: Java 21);
     } finally {
       Thread.currentThread().setContextClassLoader(oldClassLoader);
     }

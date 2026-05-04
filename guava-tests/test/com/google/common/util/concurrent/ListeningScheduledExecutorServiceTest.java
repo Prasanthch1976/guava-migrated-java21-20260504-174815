@@ -111,7 +111,7 @@ public class ListeningScheduledExecutorServiceTest extends TestCase {
       recordedTimeUnit = unit;
       try {
         return ImmediateScheduledFuture.of(callable.call());
-      } catch (Exception e) {
+      } catch (Exception e) { // TODO: Consider catching specific exception types
         return ImmediateScheduledFuture.failed(e);
       }
     }

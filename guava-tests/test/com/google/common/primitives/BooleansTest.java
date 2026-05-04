@@ -594,10 +594,10 @@ public class BooleansTest extends TestCase {
     assertThat(list.get(1)).isSameInstanceAs(false);
     // The constructor is deprecated only in some versions of java.lang.Boolean.
     @SuppressWarnings({"deprecation", "UnnecessaryJavacSuppressWarnings", "removal"})
-    Boolean anotherTrue = new Boolean(true);
+    Boolean anotherTrue = Boolean.valueOf( // Migration: Deprecated Boolean constructor - Source: Java 8 → Target: Java 21true);
     // The constructor is deprecated only in some versions of java.lang.Boolean.
     @SuppressWarnings({"deprecation", "UnnecessaryJavacSuppressWarnings", "removal"})
-    Boolean anotherFalse = new Boolean(false);
+    Boolean anotherFalse = Boolean.valueOf( // Migration: Deprecated Boolean constructor - Source: Java 8 → Target: Java 21false);
     list.set(0, anotherTrue);
     assertThat(list.get(0)).isSameInstanceAs(true);
     list.set(1, anotherFalse);

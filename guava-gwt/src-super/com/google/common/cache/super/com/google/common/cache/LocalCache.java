@@ -308,7 +308,7 @@ final class LocalCache<K, V> implements ConcurrentMap<K, V> {
     } catch (RuntimeException e) {
       statsCounter.recordLoadException(ticker.read() - startTime);
       throw new UncheckedExecutionException(e);
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       statsCounter.recordLoadException(ticker.read() - startTime);
       throw new ExecutionException(e);
     } catch (Error e) {
@@ -431,7 +431,7 @@ final class LocalCache<K, V> implements ConcurrentMap<K, V> {
           // TODO(b/147136275): Perform a null check on the result.
           localCache.put(key, newValue);
           return newValue;
-        } catch (Exception e) {
+        } catch (Exception e) { // TODO: Consider catching specific exception types
           throw new ExecutionException(e);
         }
       }

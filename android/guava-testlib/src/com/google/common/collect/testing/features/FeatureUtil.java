@@ -186,7 +186,7 @@ public final class FeatureUtil {
     try {
       presentFeatures = (Feature<?>[]) annotationClass.getMethod("value").invoke(testerAnnotation);
       absentFeatures = (Feature<?>[]) annotationClass.getMethod("absent").invoke(testerAnnotation);
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       throw new IllegalArgumentException("Error extracting features from tester annotation.", e);
     }
     Set<Feature<?>> allPresentFeatures = addImpliedFeatures(copyToSet(presentFeatures));

@@ -107,7 +107,7 @@ abstract class AbstractTransformFuture<
       // Set the cause of the exception as this future's exception.
       setException(e.getCause());
       return;
-    } catch (Exception e) { // sneaky checked exception
+    } catch (Exception e) { // TODO: Consider catching specific exception types // sneaky checked exception
       // Bug in inputFuture.get(). Propagate to the output Future so that its consumers don't hang.
       setException(e);
       return;

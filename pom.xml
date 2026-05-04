@@ -198,8 +198,8 @@
           <artifactId>maven-compiler-plugin</artifactId>
           <version>${maven-compiler-plugin.version}</version>
           <configuration>
-            <source>1.8</source>
-            <target>1.8</target>
+            <source>21</source>
+            <target>21</target>
             <encoding>UTF-8</encoding>
             <parameters>true</parameters>
             <compilerArgs combine.children="override">
@@ -246,8 +246,8 @@
             <execution>
               <id>default-compile</id>
               <configuration>
-                <source>1.8</source>
-                <target>1.8</target>
+                <source>21</source>
+                <target>21</target>
                 <excludes>
                   <exclude>module-info.java</exclude>
                 </excludes>
@@ -320,7 +320,7 @@
               <additionalOption>-XDignore.symbol.file</additionalOption>
               <additionalOption>-Xdoclint:-html</additionalOption>
             </additionalOptions>
-            <source>8</source>
+            <source>21</source>
           </configuration>
           <executions>
             <execution>

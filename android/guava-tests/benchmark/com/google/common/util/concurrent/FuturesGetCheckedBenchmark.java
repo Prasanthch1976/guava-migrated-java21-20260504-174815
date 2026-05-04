@@ -147,7 +147,7 @@ public class FuturesGetCheckedBenchmark {
     for (int i = 0; i < reps; ++i) {
       try {
         tmp += getChecked(validator, future, exceptionType).hashCode();
-      } catch (Exception e) {
+      } catch (Exception e) { // TODO: Consider catching specific exception types
         tmp += e.hashCode();
       }
     }

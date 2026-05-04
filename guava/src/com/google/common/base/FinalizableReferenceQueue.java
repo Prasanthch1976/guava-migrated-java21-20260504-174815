@@ -351,7 +351,7 @@ public class FinalizableReferenceQueue implements Closeable {
        */
       try (URLClassLoader finalizerLoader = newLoader(getBaseUrl())) {
         return finalizerLoader.loadClass(FINALIZER_CLASS_NAME);
-      } catch (Exception e) {
+      } catch (Exception e) { // TODO: Consider catching specific exception types
         logger.log(Level.WARNING, LOADING_ERROR, e);
         return null;
       }

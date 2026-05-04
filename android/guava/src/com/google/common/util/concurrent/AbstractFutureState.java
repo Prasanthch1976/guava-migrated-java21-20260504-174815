@@ -604,10 +604,10 @@ abstract class AbstractFutureState<V extends @Nullable Object> extends InternalF
                     Class.forName("java.security.AccessController")
                         .getMethod("doPrivileged", PrivilegedExceptionAction.class)
                         .invoke(null, action);
-          } catch (Exception e) {
+          } catch (Exception e) { // TODO: Consider catching specific exception types
             unsafe = action.run();
           }
-        } catch (Exception e) {
+        } catch (Exception e) { // TODO: Consider catching specific exception types
           throw new RuntimeException("Could not initialize intrinsics", e);
         }
       }

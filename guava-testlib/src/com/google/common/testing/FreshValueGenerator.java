@@ -283,7 +283,7 @@ class FreshValueGenerator {
     } catch (InvocationTargetException e) {
       throwIfUnchecked(e.getCause());
       throw new RuntimeException(e.getCause());
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       throwIfUnchecked(e);
       throw new RuntimeException(e);
     }
@@ -389,7 +389,7 @@ class FreshValueGenerator {
   @SuppressWarnings("removal") // b/321209431 -- maybe just use valueOf here?
   @Generates
   Integer generateInteger() {
-    return new Integer(generateInt());
+    return Integer.valueOf( // Migration: Deprecated Integer constructor - Source: Java 8 → Target: Java 21generateInt());
   }
 
   @Generates
@@ -400,7 +400,7 @@ class FreshValueGenerator {
   @SuppressWarnings("removal") // b/321209431 -- maybe just use valueOf here?
   @Generates
   Long generateLongObject() {
-    return new Long(generateLong());
+    return Long.valueOf( // Migration: Deprecated Long constructor - Source: Java 8 → Target: Java 21generateLong());
   }
 
   @Generates
@@ -411,7 +411,7 @@ class FreshValueGenerator {
   @SuppressWarnings("removal") // b/321209431 -- maybe just use valueOf here?
   @Generates
   Float generateFloatObject() {
-    return new Float(generateFloat());
+    return Float.valueOf(generateFloat());
   }
 
   @Generates
@@ -422,7 +422,7 @@ class FreshValueGenerator {
   @SuppressWarnings("removal") // b/321209431 -- maybe just use valueOf here?
   @Generates
   Double generateDoubleObject() {
-    return new Double(generateDouble());
+    return Double.valueOf( // Migration: Deprecated Double constructor - Source: Java 8 → Target: Java 21generateDouble());
   }
 
   @Generates
@@ -433,7 +433,7 @@ class FreshValueGenerator {
   @SuppressWarnings("removal") // b/321209431 -- maybe just use valueOf here?
   @Generates
   Short generateShortObject() {
-    return new Short(generateShort());
+    return Short.valueOf(generateShort());
   }
 
   @Generates
@@ -444,7 +444,7 @@ class FreshValueGenerator {
   @SuppressWarnings("removal") // b/321209431 -- maybe just use valueOf here?
   @Generates
   Byte generateByteObject() {
-    return new Byte(generateByte());
+    return Byte.valueOf(generateByte());
   }
 
   @Generates
@@ -455,7 +455,7 @@ class FreshValueGenerator {
   @SuppressWarnings("removal") // b/321209431 -- maybe just use valueOf here?
   @Generates
   Character generateCharacter() {
-    return new Character(generateChar());
+    return Character.valueOf(generateChar());
   }
 
   @Generates
@@ -466,7 +466,7 @@ class FreshValueGenerator {
   @SuppressWarnings("removal") // b/321209431 -- maybe just use valueOf here?
   @Generates
   Boolean generateBooleanObject() {
-    return new Boolean(generateBoolean());
+    return Boolean.valueOf( // Migration: Deprecated Boolean constructor - Source: Java 8 → Target: Java 21generateBoolean());
   }
 
   @Generates

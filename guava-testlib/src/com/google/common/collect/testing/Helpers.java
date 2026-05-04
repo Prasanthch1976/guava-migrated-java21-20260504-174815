@@ -544,7 +544,7 @@ public class Helpers {
   public static Method getMethod(Class<?> clazz, String name) {
     try {
       return clazz.getMethod(name);
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       throw new IllegalArgumentException(e);
     }
   }

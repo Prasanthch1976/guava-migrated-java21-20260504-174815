@@ -124,7 +124,7 @@ public abstract class Invokable<T, R> implements AnnotatedElement, Member {
     try {
       accessibleObject.setAccessible(true);
       return true;
-    } catch (Exception e) { // sneaky checked exception
+    } catch (Exception e) { // TODO: Consider catching specific exception types // sneaky checked exception
       return false;
     }
   }

@@ -237,7 +237,7 @@ final class SequentialExecutor implements Executor {
           interruptedDuringTask |= Thread.interrupted();
           try {
             task.run();
-          } catch (Exception e) { // sneaky checked exception
+          } catch (Exception e) { // TODO: Consider catching specific exception types // sneaky checked exception
             log.get().log(Level.SEVERE, "Exception while executing runnable " + task, e);
           } finally {
             task = null;

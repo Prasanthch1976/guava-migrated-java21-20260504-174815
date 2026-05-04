@@ -659,7 +659,7 @@ public final class BloomFilter<T extends @Nullable Object> implements Predicate<
       return new BloomFilter<>(dataArray, numHashFunctions, funnel, strategy);
     } catch (IOException e) {
       throw e;
-    } catch (Exception e) { // sneaky checked exception
+    } catch (Exception e) { // TODO: Consider catching specific exception types // sneaky checked exception
       String message =
           "Unable to deserialize BloomFilter from InputStream."
               + " strategyOrdinal: "

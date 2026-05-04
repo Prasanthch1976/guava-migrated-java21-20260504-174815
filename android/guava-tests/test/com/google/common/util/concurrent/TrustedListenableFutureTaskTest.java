@@ -183,7 +183,7 @@ public class TrustedListenableFutureTaskTest extends TestCase {
   private void awaitUnchecked(CyclicBarrier barrier) {
     try {
       barrier.await();
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       throw new RuntimeException(e);
     }
   }

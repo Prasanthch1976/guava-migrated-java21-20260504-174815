@@ -390,7 +390,7 @@ public final class ArbitraryInstances {
     }
     constructor.setAccessible(true); // accessibility check is too slow
     try {
-      return constructor.newInstance();
+      return constructor.getDeclaredConstructor().newInstance() // Migration: Deprecated Class.newInstance() - Source: Java 8 → Target: Java 21;
     } catch (InstantiationException | IllegalAccessException impossible) {
       throw new AssertionError(impossible);
     } catch (InvocationTargetException e) {

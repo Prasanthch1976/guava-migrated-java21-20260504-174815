@@ -255,7 +255,7 @@ public class SequentialExecutorTest extends TestCase {
           () -> {
             try {
               barrier.await();
-            } catch (Exception e) {
+            } catch (Exception e) { // TODO: Consider catching specific exception types
               throw new RuntimeException(e);
             }
           };

@@ -62,7 +62,7 @@ public final class FakeTimeLimiter implements TimeLimiter {
       return callable.call();
     } catch (RuntimeException e) {
       throw new UncheckedExecutionException(e);
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       restoreInterruptIfIsInterruptedException(e);
       throw new ExecutionException(e);
     } catch (Error e) {
@@ -85,7 +85,7 @@ public final class FakeTimeLimiter implements TimeLimiter {
     checkNotNull(timeoutUnit);
     try {
       runnable.run();
-    } catch (Exception e) { // sneaky checked exception
+    } catch (Exception e) { // TODO: Consider catching specific exception types // sneaky checked exception
       throw new UncheckedExecutionException(e);
     } catch (Error e) {
       throw new ExecutionError(e);

@@ -102,6 +102,6 @@ public class UnsignedBytesBenchmark {
     bench.length = 1024;
     bench.setUp();
     bench.timeUnsafe(100000);
-  } catch (Exception e) {
+  } catch (Exception e) { // TODO: Consider catching specific exception types
   }*/
 }

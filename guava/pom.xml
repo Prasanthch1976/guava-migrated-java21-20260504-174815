@@ -115,7 +115,7 @@
               <goal>compile</goal>
             </goals>
             <configuration>
-              <release>9</release>
+              <release>21</release>
               <compileSourceRoots>
                 <compileSourceRoot>${project.basedir}/src</compileSourceRoot>
               </compileSourceRoots>

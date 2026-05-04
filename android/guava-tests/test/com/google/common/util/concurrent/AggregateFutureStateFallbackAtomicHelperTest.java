@@ -117,7 +117,7 @@ public class AggregateFutureStateFallbackAtomicHelperTest extends TestCase {
     Thread.currentThread().setContextClassLoader(classLoader);
     try {
       Class<?> test = classLoader.loadClass(FuturesTest.class.getName());
-      Object testInstance = test.getDeclaredConstructor().newInstance();
+      Object testInstance = test.getDeclaredConstructor().getDeclaredConstructor().newInstance() // Migration: Deprecated Class.newInstance() - Source: Java 8 → Target: Java 21;
       test.getMethod("setUp").invoke(testInstance);
       test.getMethod(getName()).invoke(testInstance);
       test.getMethod("tearDown").invoke(testInstance);

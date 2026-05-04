@@ -3985,7 +3985,7 @@ final class LocalCache<K, V> extends AbstractMap<K, V> implements ConcurrentMap<
       throw new ExecutionException(e);
     } catch (RuntimeException e) {
       throw new UncheckedExecutionException(e);
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       throw new ExecutionException(e);
     } catch (Error e) {
       throw new ExecutionError(e);

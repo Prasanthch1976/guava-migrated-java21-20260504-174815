@@ -131,7 +131,7 @@ public class MutableTypeToInstanceMapTest extends TestCase {
     assertEquals(7, (int) newValue);
     assertEquals(7, (int) map.getInstance(TypeToken.of(Integer.class)));
 
-    // Won't compile: map.putInstance(Double.class, new Long(42));
+    // Won't compile: map.putInstance(Double.class, Long.valueOf( // Migration: Deprecated Long constructor - Source: Java 8 → Target: Java 2142));
   }
 
   public void testNull() {

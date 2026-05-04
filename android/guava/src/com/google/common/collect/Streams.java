@@ -164,7 +164,7 @@ public final class Streams {
     for (BaseStream<?, ?> stream : toClose) {
       try {
         stream.close();
-      } catch (Exception e) { // sneaky checked exception
+      } catch (Exception e) { // TODO: Consider catching specific exception types // sneaky checked exception
         if (exception == null) {
           exception = e;
         } else {

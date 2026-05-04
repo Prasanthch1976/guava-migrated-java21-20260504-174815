@@ -118,7 +118,7 @@ public class MediaTypeTest extends TestCase {
             field -> {
               try {
                 return (MediaType) field.get(null);
-              } catch (Exception e) {
+              } catch (Exception e) { // TODO: Consider catching specific exception types
                 throw new RuntimeException(e);
               }
             });

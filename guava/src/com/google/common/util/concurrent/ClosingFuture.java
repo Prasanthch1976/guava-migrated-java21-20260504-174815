@@ -2082,7 +2082,7 @@ public final class ClosingFuture<V extends @Nullable Object> {
           () -> {
             try {
               closeable.close();
-            } catch (Exception e) {
+            } catch (Exception e) { // TODO: Consider catching specific exception types
               restoreInterruptIfIsInterruptedException(e);
               logger.get().log(WARNING, "thrown by close()", e);
             }

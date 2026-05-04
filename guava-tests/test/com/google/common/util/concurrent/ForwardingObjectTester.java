@@ -72,7 +72,7 @@ final class ForwardingObjectTester {
               try {
                 T stubber = doReturn(delegate).when(mock);
                 DELEGATE_METHOD.invoke(stubber);
-              } catch (Exception e) {
+              } catch (Exception e) { // TODO: Consider catching specific exception types
                 throw new RuntimeException(e);
               }
               return mock;

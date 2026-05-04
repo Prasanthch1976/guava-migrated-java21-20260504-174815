@@ -106,7 +106,7 @@ public class FinalizableReferenceQueueClassLoaderUnloadingTest {
     // Now make a parallel FRQ and an associated FinalizableWeakReference to an object, in order to
     // exercise some classes from the parallel ClassLoader.
     AtomicReference<Object> sepFrqA =
-        new AtomicReference<Object>(sepFrqC.getDeclaredConstructor().newInstance());
+        new AtomicReference<Object>(sepFrqC.getDeclaredConstructor().getDeclaredConstructor().newInstance() // Migration: Deprecated Class.newInstance() - Source: Java 8 → Target: Java 21);
     Class<?> sepFwrC = sepLoader.loadClass(MyFinalizableWeakReference.class.getName());
     Constructor<?> sepFwrCons = sepFwrC.getConstructor(Object.class, sepFrqC);
     // The object that we will wrap in FinalizableWeakReference is a Stopwatch.

@@ -299,7 +299,7 @@ public class ForwardingWrapperTesterTest extends TestCase {
     public int add(int a, int b) {
       try {
         return adder.add(a, b);
-      } catch (Exception e) { // sneaky checked exception
+      } catch (Exception e) { // TODO: Consider catching specific exception types // sneaky checked exception
         // swallow!
         return 0;
       }

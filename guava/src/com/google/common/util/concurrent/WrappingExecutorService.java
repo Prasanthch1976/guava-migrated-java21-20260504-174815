@@ -67,7 +67,7 @@ abstract class WrappingExecutorService implements ExecutorService {
     return () -> {
       try {
         wrapped.call();
-      } catch (Exception e) {
+      } catch (Exception e) { // TODO: Consider catching specific exception types
         restoreInterruptIfIsInterruptedException(e);
         throwIfUnchecked(e);
         throw new RuntimeException(e);

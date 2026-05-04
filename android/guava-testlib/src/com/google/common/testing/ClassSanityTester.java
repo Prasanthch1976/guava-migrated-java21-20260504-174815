@@ -198,7 +198,7 @@ public final class ClassSanityTester {
   public void testNulls(Class<?> cls) {
     try {
       doTestNulls(cls, Visibility.PACKAGE);
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       throwIfUnchecked(e);
       throw new RuntimeException(e);
     }
@@ -292,7 +292,7 @@ public final class ClassSanityTester {
   public void testEquals(Class<?> cls) {
     try {
       doTestEquals(cls);
-    } catch (Exception e) {
+    } catch (Exception e) { // TODO: Consider catching specific exception types
       throwIfUnchecked(e);
       throw new RuntimeException(e);
     }
@@ -509,7 +509,7 @@ public final class ClassSanityTester {
         if (instance != null) {
           try {
             reserialize(instance);
-          } catch (Exception e) { // sneaky checked exception
+          } catch (Exception e) { // TODO: Consider catching specific exception types // sneaky checked exception
             throw new AssertionError(
                 "Serialization failed on return value of " + factory, e.getCause());
           }
@@ -539,7 +539,7 @@ public final class ClassSanityTester {
         if (instance != null) {
           try {
             reserializeAndAssert(instance);
-          } catch (Exception e) { // sneaky checked exception
+          } catch (Exception e) { // TODO: Consider catching specific exception types // sneaky checked exception
             throw new AssertionError(
                 "Serialization failed on return value of " + factory, e.getCause());
           } catch (AssertionFailedError e) {
